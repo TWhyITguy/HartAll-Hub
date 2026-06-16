@@ -330,9 +330,14 @@ function switchPage(id) {
   const target = document.getElementById(id);
   if (!target) return;
 
-  document.querySelectorAll(".page").forEach(page => {
-    page.classList.toggle("active-page", page.id === id);
+  const pages = document.querySelectorAll("main > section.page");
+  pages.forEach(page => {
+    page.classList.remove("active-page");
+    page.style.display = "none";
   });
+
+  target.classList.add("active-page");
+  target.style.display = "block";
 
   document.querySelectorAll(".nav-btn").forEach(btn => {
     btn.classList.toggle("active", btn.dataset.page === id);
@@ -809,6 +814,21 @@ function triggerConfetti(container) {
 
 
 document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("main > section.page").forEach(page => {
+    page.classList.remove("active-page");
+    page.style.display = "none";
+  });
+
+  const hub = document.getElementById("hub");
+  if (hub) {
+    hub.classList.add("active-page");
+    hub.style.display = "block";
+  }
+
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.page === "hub");
+  });
+
   renderHubFeed();
   if (typeof startTWhyGame === "function") startTWhyGame();
   renderPersonaPage("professional");

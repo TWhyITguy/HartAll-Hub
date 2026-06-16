@@ -1,13 +1,15 @@
-# HartAll Hub — Navigation Fixed Version
+# HartAll Hub — T-Why Page Only Fix
 
-This version fixes the page tab switching issue.
+This version fixes the issue where T-Why appeared on every page.
 
-## What was fixed
+## What changed
 
-- The T-Why section now has the proper `page` class so the navigation system can hide and show it like the other tabs.
-- The tab-switching JavaScript was strengthened so Hub, Professional, T-Why, ShuddaKnwn, and Personal all switch cleanly.
+- T-Why remains its own tab/page only.
+- Added stronger CSS page visibility rules.
+- Strengthened JavaScript page switching so only one page is visible at a time.
+- Hub is the only page shown on initial load.
 - Builder remains removed.
-- Professional, ShuddaKnwn, Personal, and T-Why updates remain included.
+- Professional, ShuddaKnwn, Personal, and T-Why content remain included.
 
 ## Current tabs
 
@@ -19,5 +21,5 @@ This version fixes the page tab switching issue.
 
 ## GitHub Pages
 
-Upload all files in this folder to the root of your GitHub repository and commit changes.
-Then hard refresh the live site with Ctrl + F5.
+Upload all files in this folder to the root of the GitHub repository and commit changes.
+After GitHub Pages updates, hard refresh the live site with Ctrl + F5.

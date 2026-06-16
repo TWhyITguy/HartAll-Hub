@@ -1310,3 +1310,22 @@ textarea:focus {
     max-width: 320px;
   }
 }
+
+
+/* ---- Hard Page Visibility Fix ---- */
+/* This prevents T-Why or any other page from bleeding onto every tab. */
+body main > section.page {
+  display: none !important;
+}
+
+body main > section.page.active-page {
+  display: block !important;
+}
+
+body main > section#twhy.page:not(.active-page) {
+  display: none !important;
+}
+
+body main > section#twhy.page.active-page {
+  display: block !important;
+}
