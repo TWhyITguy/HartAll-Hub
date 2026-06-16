@@ -9,7 +9,7 @@ const pageConfigs = {
     title: "Customer Success • Technical Account Management • IT • AI",
     intro: "A deeper career-facing profile for hiring managers, recruiters, and technical leaders.",
     bio: "Enterprise customer success and technical account professional with a strong IT mindset, hands-on technical deployment experience, and a business background built around executive relationships, data, renewals, adoption, and process improvement.",
-    circles: ["Hiring Managers", "Technical Account Teams", "Customer Success Leaders", "Cloud & IT", "AI s", "Recruiters"],
+    circles: ["Hiring Managers", "Technical Account Teams", "Customer Success Leaders", "Cloud & IT", "AI Builders", "Recruiters"],
     likes: ["Customer Success", "IT Support", "SaaS/PaaS", "AI", "ServiceNow", "Linux", "AWS", "Data-Driven Roadmaps"],
     dislikes: ["Unclear ownership", "Manual bottlenecks", "Bad documentation", "One-size-fits-all support", "Reactive account management"],
     stats: [["$20M+", "Managed book"], ["18", "Accounts"], ["C‑Level", "Relationships"]],
@@ -327,6 +327,9 @@ function savePosts() {
 }
 
 function switchPage(id) {
+  const target = document.getElementById(id);
+  if (!target) return;
+
   document.querySelectorAll(".page").forEach(page => {
     page.classList.toggle("active-page", page.id === id);
   });
@@ -335,12 +338,25 @@ function switchPage(id) {
     btn.classList.toggle("active", btn.dataset.page === id);
   });
 
-  if (id !== "twhy" && id !== "hub") renderPersonaPage(id);
-  if (id === "hub") renderHubFeed();
-  if (id === "dj" && typeof startBeatGame === "function") startBeatGame();
+  if (id !== "twhy" && id !== "hub") {
+    renderPersonaPage(id);
+  }
+
+  if (id === "hub") {
+    renderHubFeed();
+  }
+
+  if (id === "twhy" && typeof startTWhyGame === "function") {
+    startTWhyGame();
+  }
+
+  if (id === "dj" && typeof startBeatGame === "function") {
+    startBeatGame();
+  }
 
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
+
 
 function postFromHub() {
   const textBox = document.getElementById("hubPostText");
