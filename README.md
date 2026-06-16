@@ -1,40 +1,21 @@
-# HartAll Hub — T-Why Revamp
+# HartAll Hub — No Builder Version
 
-This is a static website prototype for Tyler Hartle's HartAll Hub brand.
+This version removes the Builder page for now and keeps the current focus on:
 
-## What is included
+- Hub Control
+- Professional
+- T-Why the IT Guy
+- ShuddaKnwn
+- Personal & Family
 
-- `index.html` — main website
-- `style.css` — full site styling and animations
-- `script.js` — audience-feed demo, T-Why Safety Quest, ShuddaKnwn Beat Match game
-- `twhy-avatar.jpg` — T-Why main mascot
-- `twhy-classroom.jpg` — T-Why teaching image
-- `twhy-server.jpg` — T-Why server room image
-- `twhy-tech-lab-video.mp4` — embedded T-Why Tech Lab video
-- `logo.png` — ShuddaKnwn logo
-- `dj1.png`, `dj2.png` — DJ images
-- `family1.png`, `family2.png` — personal images
+## Updates included
 
-## How to publish on GitHub Pages
+- Personal page includes family man, two daughters, corgi fur baby, Cowboys fan, tech, Supras, Porsche, travel, cooking, Gordon Ramsay, learning, growth, and living life fully.
+- ShuddaKnwn page uses the logo as the main page background.
+- Professional page remains expanded with Customer Success and IT details.
+- T-Why remains preserved as the launch point.
+- Builder page removed for now.
 
-1. Create a GitHub repository named `hartall-hub`.
-2. Upload all files from this folder into the root of the repository.
-3. Go to **Settings > Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Select `main` and `/root`.
-6. Save.
-7. GitHub will generate a live URL.
+## GitHub Pages
 
-## Main concept
-
-HartAll Hub is a single website with multiple audience views:
-Professional, T-Why, ShuddaKnwn, Builder, and Personal.
-
-The T-Why section is a kid-friendly tech safety learning lab for ages 7–12.
-
-Core rule: Pause. Ask why. Ask an adult.
-
-
-## Video update
-
-Updated replacement video added as `twhy-tech-lab-video.mp4`.
+Upload all files in this folder to the root of your GitHub repository and commit changes.

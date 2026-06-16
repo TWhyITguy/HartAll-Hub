@@ -1,138 +1,129 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HartAll Hub – Tyler Hartle | T‑Why the IT Guy | ShuddaKnwn</title>
-    <!--
-        HartAll Hub is a multi‑audience personal site for Tyler Hartle.  
-        Each section represents a different facet of his life: professional career, 
-        educational outreach for kids, DJ/creative work, entrepreneurial projects,
-        and personal/family content.  
-        The site demonstrates how one online presence can serve multiple audiences
-        while giving the owner complete control over who sees what.  
-        See style.css and script.js for styling and interactivity.
-    -->
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HartAll Hub | Audience-Controlled Social Prototype</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <header>
+  <header class="topbar">
+    <div class="brand-block" onclick="switchPage('hub')">
+      <div class="brand-mark">H</div>
+      <div>
         <h1>HartAll Hub</h1>
-        <!-- Main tagline summarises the varied roles and guiding principle -->
-        <p class="tagline">Tech by day. ShuddaKnwn by night. Problem solver always. Built with heart, for all.</p>
-        <nav>
-            <button onclick="showSection('hub')">Hub</button>
-            <button onclick="showSection('professional')">Professional</button>
-            <button onclick="showSection('twhy')">T‑Why</button>
-            <button onclick="showSection('dj')">ShuddaKnwn</button>
-            <button onclick="showSection('builder')">Builder</button>
-            <button onclick="showSection('personal')">Personal</button>
-        </nav>
-    </header>
-    <main>
-        <!-- Hub section: demonstrates multi‑audience posting. -->
-        <section id="hub" class="section">
-            <h2>HartAll Hub</h2>
-            <p>
-                Welcome to the HartAll Hub. This site shows how one digital home can
-                serve multiple audiences without fragmenting your identity. In today’s
-                online world it’s common to maintain separate personas across
-                professional networks, social platforms and private groups. A personal
-                website gives you full control over your narrative and allows you to
-                present different facets of yourself in one place.
-            </p>
-            <p>
-                Use the post creator below to simulate posting to different groups.
-                Select which audience should see your message and click “Post”.
-                Your message will appear in the feeds you selected. This is a
-                demonstration of audience control – each group only sees what you
-                intend for them.
-            </p>
-            <div class="hub-feature">
-                <div>
-                    <p class="eyebrow">Featured build</p>
-                    <h3>T‑Why the IT Guy is now part of HartAll Hub</h3>
-                    <p>
-                        T‑Why gives the site a kid‑friendly learning side with a tech safety mission,
-                        character‑driven lessons, and a playable game that teaches digital vocabulary.
-                    </p>
-                </div>
-                <img src="twhy-avatar.jpg" alt="T-Why robot mascot">
+        <p>One profile. Every side of you. Shared your way.</p>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Persona navigation">
+      <button class="nav-btn active" data-page="hub" onclick="switchPage('hub')">Hub Control</button>
+      <button class="nav-btn" data-page="professional" onclick="switchPage('professional')">Professional</button>
+      <button class="nav-btn" data-page="twhy" onclick="switchPage('twhy')">T‑Why</button>
+      <button class="nav-btn" data-page="dj" onclick="switchPage('dj')">ShuddaKnwn</button>
+      <button class="nav-btn" data-page="personal" onclick="switchPage('personal')">Personal</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hub" class="page active-page">
+      <div class="hero-banner">
+        <div>
+          <p class="eyebrow">Master dashboard</p>
+          <h2>Control every side of your online identity.</h2>
+          <p>
+            HartAll Hub is a social-style profile system where one person can manage different pages for different audiences.
+            The Hub is the control center. Each tab is its own page, feed, profile card, likes, dislikes, and audience space.
+          </p>
+        </div>
+        <div class="hero-card">
+          <strong>Audience Control</strong>
+          <span>Post once. Choose where it appears.</span>
+        </div>
+      </div>
+
+      <div class="hub-layout">
+        <aside class="profile-card master-card">
+          <div class="profile-cover"></div>
+          <div class="avatar big-avatar">TH</div>
+          <h3>Tyler Hartle</h3>
+          <p class="handle">@TWhyITGuy</p>
+          <p class="profile-bio">
+            Customer success brain. IT mindset. DJ energy. Building HartAll with heart, for all.
+          </p>
+
+          <div class="stats-grid">
+            <div><strong>4</strong><span>Pages</span></div>
+            <div><strong>2</strong><span>Games</span></div>
+            <div><strong>1</strong><span>Hub</span></div>
+          </div>
+
+          <div class="side-section">
+            <h4>Manage Pages</h4>
+            <button onclick="switchPage('professional')">Professional Profile</button>
+            <button onclick="switchPage('twhy')">T‑Why Tech Lab</button>
+            <button onclick="switchPage('dj')">ShuddaKnwn DJ</button>
+            <button onclick="switchPage('personal')">Personal & Family</button>
+          </div>
+        </aside>
+
+        <section class="feed-column">
+          <article class="composer-card">
+            <div class="composer-header">
+              <div class="mini-avatar">H</div>
+              <div>
+                <strong>Hub Control Composer</strong>
+                <p>Write once, then choose which page feeds should receive it.</p>
+              </div>
             </div>
 
-            <div class="post-creator">
-                <textarea id="postContent" placeholder="Write a post..." rows="3"></textarea>
-                <div class="group-selectors">
-                    <label><input type="checkbox" id="groupPro" checked> Professional</label>
-                    <label><input type="checkbox" id="groupKids" checked> T‑Why</label>
-                    <label><input type="checkbox" id="groupDj" checked> DJ</label>
-                    <label><input type="checkbox" id="groupBuilder" checked> Builder</label>
-                    <label><input type="checkbox" id="groupPersonal" checked> Personal</label>
-                </div>
-                <button class="primary" onclick="createPost()">Post</button>
+            <textarea id="hubPostText" placeholder="What do you want to share?"></textarea>
+
+            <div class="audience-picker">
+              <label><input type="checkbox" value="professional" checked> Professional</label>
+              <label><input type="checkbox" value="twhy" checked> T‑Why</label>
+              <label><input type="checkbox" value="dj" checked> ShuddaKnwn</label>
+              <label><input type="checkbox" value="personal" checked> Personal</label>
             </div>
-            <div class="feeds">
-                <div class="feed" id="feedPro">
-                    <h3>Professional Feed</h3>
-                    <ul id="listPro"></ul>
-                </div>
-                <div class="feed" id="feedKids">
-                    <h3>T‑Why Feed</h3>
-                    <ul id="listKids"></ul>
-                </div>
-                <div class="feed" id="feedDj">
-                    <h3>DJ Feed</h3>
-                    <ul id="listDj"></ul>
-                </div>
-                <div class="feed" id="feedBuilder">
-                    <h3>Builder Feed</h3>
-                    <ul id="listBuilder"></ul>
-                </div>
-                <div class="feed" id="feedPersonal">
-                    <h3>Personal Feed</h3>
-                    <ul id="listPersonal"></ul>
-                </div>
+
+            <div class="composer-actions">
+              <button class="primary" onclick="postFromHub()">Post to Selected Pages</button>
+              <button class="secondary" onclick="clearDemoPosts()">Reset Demo Feed</button>
             </div>
+          </article>
+
+          <article class="feed-card">
+            <div class="feed-title-row">
+              <h3>Hub Activity Feed</h3>
+              <span class="live-pill"><span></span> Live demo</span>
+            </div>
+            <div id="hubFeed" class="feed-list"></div>
+          </article>
         </section>
 
-        <!-- Professional section -->
-        <section id="professional" class="section">
-            <h2>Professional</h2>
+        <aside class="right-rail">
+          <div class="rail-card">
+            <h3>Prototype idea</h3>
             <p>
-                I’m Tyler Hartle, a customer success and technical account professional
-                with experience in enterprise account management, SaaS/PaaS delivery,
-                IT support, and process improvement. My background includes managing
-                multimillion‑dollar books of business, communicating with C‑level
-                executives, driving adoption of new technologies and conducting
-                quarterly business reviews. A personal website acts as the home base for
-                your career story, giving you a bespoke space to showcase your work
-                beyond templated social platforms.
+              Think Facebook/MySpace-style profile pages, but with one owner controlling what goes to each audience.
+              This demo saves posts in your browser only.
             </p>
-            <div class="mini-highlight">
-                <strong>Featured portfolio build:</strong> HartAll Hub now includes a working audience-control demo,
-                T‑Why’s kid-friendly Safety Quest game, and the ShuddaKnwn Beat Match game.
-            </div>
-            <h3>Accomplishments</h3>
-            <ul class="key-points">
-                <li>Managed enterprise relationships across a book of business exceeding $20&nbsp;M.</li>
-                <li>Led deployment of mobile device management and collaboration tools for Fortune 50 customers.</li>
-                <li>Analyzed data to identify workflow bottlenecks and drive process improvements.</li>
-                <li>Communicated with executives, conducted QBRs and developed strategic roadmaps.</li>
+          </div>
+
+          <div class="rail-card">
+            <h3>Who sees what?</h3>
+            <ul class="clean-list">
+              <li>Hiring managers see career wins.</li>
+              <li>Parents see T‑Why safety content.</li>
+              <li>DJ clients see ShuddaKnwn.</li>
+              <li>Family sees personal updates.</li>
             </ul>
-            <h3>Certifications & Learning</h3>
-            <ul class="key-points">
-                <li>CompTIA A+</li>
-                <li>Google IT Support Professional Certificate</li>
-                <li>Google AI Essentials</li>
-                <li>ServiceNow IT Service Management</li>
-                <li>Currently studying Linux, AWS and Computer Science</li>
-            </ul>
-            <p>
-                For a full résumé or to connect professionally, please visit my
-                <a href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn</a> or
-                <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>.
-            </p>
-        </section>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="professional" class="page"></section>
 
         <!-- T‑Why section: kids' tech and safety learning -->
         <section id="twhy" class="section twhy-section">
@@ -234,83 +225,80 @@
             </div>
         </section>
 
-        <!-- DJ section -->
-        <section id="dj" class="section">
-            <h2>ShuddaKnwn</h2>
-            <p>
-                <strong>ShuddaKnwn</strong> is my DJ persona. I mix hip‑hop, house,
-                throwbacks and top‑40 hits for parties, weddings and community events.
-                A great DJ doesn’t just hit play – they read the room.
-                Arriving early and observing how people respond to different songs helps
-                build a set that flows naturally from relaxed background grooves to
-                peak‑time bangers. The time of night, venue and audience
-                all influence the music choices.
-            </p>
-            <p>
-                The Beat Match game below invites you to plan the musical journey.
-                Each round presents a moment in the evening and a handful of tracks.
-                Choose the one that fits the vibe and watch the confetti fly!
-            </p>
-            <div class="dj-gallery">
-                <img src="logo.png" alt="ShuddaKnwn logo" class="dj-logo">
-                <img src="dj1.png" alt="DJ performing" class="dj-photo">
-                <img src="dj2.png" alt="Crowd enjoying music" class="dj-photo">
-            </div>
-            <h3>Beat Match Game</h3>
-            <div id="beat-game" class="game-container">
-                <div id="beat-scenario"></div>
-                <div id="beat-options"></div>
-                <div id="beat-feedback"></div>
-                <div id="beat-score"></div>
-                <button id="beat-restart" class="primary" onclick="startBeatGame()">Restart</button>
-            </div>
-            <p>
-                Want to book an event or request a custom playlist? Contact me via
-                my <a href="https://www.facebook.com/tyler.hartle.31" target="_blank" rel="noopener">Facebook</a> or send an
-                email to <a href="mailto:contact@example.com">contact@example.com</a>.
-            </p>
-        </section>
 
-        <!-- Builder section -->
-        <section id="builder" class="section">
-            <h2>The Builder Side</h2>
-            <p>
-                I’m also a builder at heart. HartAll stands for building with heart
-                for everyone. One of my current projects tackles real‑world
-                logistics: many trailers waste time and money because straps get
-                lost, tangled or damaged. I’m designing a concept (working name
-                <em>DeadStop</em>) to organise cargo restraints, reduce clutter and speed up
-                loading/unloading. The full details are confidential while I
-                explore market fit and patent options, but the goal is clear:
-                improve safety and efficiency for truckers, shippers and loaders.
-            </p>
-        </section>
 
-        <!-- Personal section -->
-        <section id="personal" class="section">
-            <h2>Personal & Family</h2>
-            <p>
-                Behind the professional and creative work, I’m a family man and
-                lifelong learner. My wife and I share adventures, creativity and a
-                love of the outdoors. They inspire me to pursue technology, music
-                and entrepreneurship with purpose. HartAll – pronounced
-                “heart‑all” – reflects that ethos: build with heart for all.
-            </p>
-            <div class="family-gallery">
-                <img src="family1.png" alt="Tyler and spouse" class="family-photo">
-                <img src="family2.png" alt="Tyler and spouse" class="family-photo">
+    <section id="dj" class="page"></section>
+    <section id="personal" class="page"></section>
+  </main>
+
+  <template id="personaTemplate">
+    <div class="social-page-layout">
+      <aside class="profile-card persona-profile">
+        <div class="profile-cover dynamic-cover"></div>
+        <div class="persona-avatar-wrap">
+          <img class="persona-avatar-img" alt="">
+          <div class="avatar-fallback"></div>
+        </div>
+
+        <h3 class="persona-name"></h3>
+        <p class="handle persona-handle"></p>
+        <p class="profile-bio persona-bio"></p>
+
+        <div class="stats-grid persona-stats"></div>
+
+        <div class="side-section">
+          <h4>Friends / Circles</h4>
+          <div class="chip-list persona-circles"></div>
+        </div>
+
+        <div class="side-section">
+          <h4>Likes</h4>
+          <div class="chip-list persona-likes"></div>
+        </div>
+
+        <div class="side-section">
+          <h4>Dislikes</h4>
+          <div class="chip-list persona-dislikes"></div>
+        </div>
+      </aside>
+
+      <section class="feed-column">
+        <div class="persona-banner">
+          <div>
+            <p class="eyebrow persona-kicker"></p>
+            <h2 class="persona-title"></h2>
+            <p class="persona-intro"></p>
+          </div>
+        </div>
+
+        <article class="composer-card persona-composer">
+          <div class="composer-header">
+            <div class="mini-avatar persona-mini-avatar"></div>
+            <div>
+              <strong class="composer-title"></strong>
+              <p>This posts only to this page. Use Hub Control to post everywhere.</p>
             </div>
-            <p>
-                When I’m not behind a laptop or a DJ booth you’ll find me
-                exploring new technologies, playing golf, traveling to places with
-                great food and music and dreaming up ideas that make everyday tasks
-                a little easier. HartAll is about building with heart for everyone.
-            </p>
-        </section>
-    </main>
-    <footer>
-        <p>&copy; 2026 Tyler Hartle – HartAll Hub</p>
-    </footer>
-    <script src="script.js"></script>
+          </div>
+          <textarea class="persona-post-text" placeholder="Post something to this page..."></textarea>
+          <div class="composer-actions">
+            <button class="primary persona-post-btn">Post to This Page</button>
+          </div>
+        </article>
+
+        <article class="feed-card">
+          <div class="feed-title-row">
+            <h3 class="feed-title"></h3>
+            <span class="live-pill"><span></span> Live feed</span>
+          </div>
+          <div class="persona-feature"></div>
+          <div class="feed-list persona-feed"></div>
+        </article>
+      </section>
+
+      <aside class="right-rail persona-right-rail"></aside>
+    </div>
+  </template>
+
+  <script src="script.js"></script>
 </body>
 </html>
